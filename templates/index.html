@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Heart Disease Prediction - A clean and modern machine learning application for health risk assessment.">
+    <title>CardioCare AI | Heart Disease Prediction</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <span class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-text">CardioCare <span class="brand-badge">AI</span></span>
+            </a>
+            <div class="nav-tagline">Heart Disease Risk Assessment</div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-layout">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Predict Heart Disease Risk</h1>
+                <p class="hero-subtitle">Enter clinical health parameters below to receive an instant machine learning evaluation based on verified medical metrics.</p>
+            </div>
+        </section>
+
+        <!-- Prediction Form Card -->
+        <section class="card form-card">
+            <div class="card-header">
+                <h2>Clinical Health Parameters</h2>
+                <p>Fill in all 11 required patient measurements</p>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="error-banner" class="alert-banner hidden">
+                <span class="alert-icon">⚠️</span>
+                <span id="error-message">Please correct the highlighted input fields.</span>
+            </div>
+
+            <form id="prediction-form" class="prediction-form" novalidate>
+                <!-- Group 1: Demographics -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-num">1</span> Patient Demographics
+                    </h3>
+                    <div class="form-grid">
+                        <!-- Age -->
+                        <div class="input-group">
+                            <label for="age">Age (Years) <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" placeholder="e.g. 52" min="1" max="120" required>
+                            <span class="field-hint">Valid range: 1 – 120 years</span>
+                        </div>
+
+                        <!-- Sex -->
+                        <div class="input-group">
+                            <label for="sex">Sex <span class="required">*</span></label>
+                            <select id="sex" name="sex" required>
+                                <option value="" disabled selected>Select biological sex</option>
+                                <option value="M">Male (M)</option>
+                                <option value="F">Female (F)</option>
+                            </select>
+                            <span class="field-hint">Patient biological sex</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Vitals & Blood Tests -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-num">2</span> Vitals & Blood Measurements
+                    </h3>
+                    <div class="form-grid">
+                        <!-- Resting BP -->
+                        <div class="input-group">
+                            <label for="resting_bp">Resting Blood Pressure (mm Hg) <span class="required">*</span></label>
+                            <input type="number" id="resting_bp" name="resting_bp" placeholder="e.g. 130" min="50" max="250" required>
+                            <span class="field-hint">Resting blood pressure on admission</span>
+                        </div>
+
+                        <!-- Cholesterol -->
+                        <div class="input-group">
+                            <label for="cholesterol">Serum Cholesterol (mg/dl) <span class="required">*</span></label>
+                            <input type="number" id="cholesterol" name="cholesterol" placeholder="e.g. 240" min="0" max="700" required>
+                            <span class="field-hint">Total serum cholesterol level</span>
+                        </div>
+
+                        <!-- Fasting BS -->
+                        <div class="input-group">
+                            <label for="fasting_bs">Fasting Blood Sugar <span class="required">*</span></label>
+                            <select id="fasting_bs" name="fasting_bs" required>
+                                <option value="" disabled selected>Select Fasting BS level</option>
+                                <option value="0">Normal (≤ 120 mg/dl)</option>
+                                <option value="1">High (> 120 mg/dl)</option>
+                            </select>
+                            <span class="field-hint">Fasting blood sugar category</span>
+                        </div>
+
+                        <!-- Max HR -->
+                        <div class="input-group">
+                            <label for="max_hr">Maximum Heart Rate (bpm) <span class="required">*</span></label>
+                            <input type="number" id="max_hr" name="max_hr" placeholder="e.g. 150" min="50" max="230" required>
+                            <span class="field-hint">Maximum heart rate achieved during test</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3: ECG & Exercise Diagnostics -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <span class="section-num">3</span> Cardiac & ECG Diagnostics
+                    </h3>
+                    <div class="form-grid">
+                        <!-- Chest Pain Type -->
+                        <div class="input-group">
+                            <label for="chest_pain_type">Chest Pain Type <span class="required">*</span></label>
+                            <select id="chest_pain_type" name="chest_pain_type" required>
+                                <option value="" disabled selected>Select chest pain classification</option>
+                                <option value="TA">Typical Angina (TA)</option>
+                                <option value="ATA">Atypical Angina (ATA)</option>
+                                <option value="NAP">Non-Anginal Pain (NAP)</option>
+                                <option value="ASY">Asymptomatic (ASY)</option>
+                            </select>
+                            <span class="field-hint">Symptomatic chest pain pattern</span>
+                        </div>
+
+                        <!-- Resting ECG -->
+                        <div class="input-group">
+                            <label for="resting_ecg">Resting ECG Results <span class="required">*</span></label>
+                            <select id="resting_ecg" name="resting_ecg" required>
+                                <option value="" disabled selected>Select ECG finding</option>
+                                <option value="Normal">Normal</option>
+                                <option value="ST">ST-T Wave Abnormality (ST)</option>
+                                <option value="LVH">Left Ventricular Hypertrophy (LVH)</option>
+                            </select>
+                            <span class="field-hint">Resting electrocardiographic results</span>
+                        </div>
+
+                        <!-- Exercise Angina -->
+                        <div class="input-group">
+                            <label for="exercise_angina">Exercise-Induced Angina <span class="required">*</span></label>
+                            <select id="exercise_angina" name="exercise_angina" required>
+                                <option value="" disabled selected>Select angina status</option>
+                                <option value="N">No (N)</option>
+                                <option value="Y">Yes (Y)</option>
+                            </select>
+                            <span class="field-hint">Angina experienced during exercise</span>
+                        </div>
+
+                        <!-- Oldpeak -->
+                        <div class="input-group">
+                            <label for="oldpeak">Oldpeak - ST Depression <span class="required">*</span></label>
+                            <input type="number" id="oldpeak" name="oldpeak" placeholder="e.g. 1.5" step="0.1" min="-3.0" max="10.0" required>
+                            <span class="field-hint">ST depression induced by exercise vs rest</span>
+                        </div>
+
+                        <!-- ST Slope -->
+                        <div class="input-group full-width">
+                            <label for="st_slope">Peak Exercise ST Segment Slope <span class="required">*</span></label>
+                            <select id="st_slope" name="st_slope" required>
+                                <option value="" disabled selected>Select ST slope category</option>
+                                <option value="Up">Upsloping (Up)</option>
+                                <option value="Flat">Flat</option>
+                                <option value="Down">Downsloping (Down)</option>
+                            </select>
+                            <span class="field-hint">Slope of peak exercise ST segment</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" id="btn-predict" class="btn btn-primary">
+                        <span class="btn-text">Predict Risk</span>
+                        <span class="btn-icon">➔</span>
+                    </button>
+                    <button type="button" id="btn-reset" class="btn btn-secondary">
+                        <span class="btn-text">Reset Form</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Loading Spinner Container -->
+            <div id="loading-container" class="loading-overlay hidden">
+                <div class="spinner-box">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Analyzing Health Parameters...</p>
+                    <p class="loading-subtext">Evaluating clinical metrics through ML model</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Section Card -->
+        <section id="result-card" class="card result-card hidden">
+            <div class="result-header">
+                <div id="result-icon-badge" class="result-badge">
+                    <span id="result-icon" class="badge-emoji">❤️</span>
+                </div>
+                <div class="result-title-group">
+                    <span class="result-subtitle">Assessment Outcome</span>
+                    <h2 id="result-risk-level">High Risk</h2>
+                </div>
+            </div>
+
+            <div class="result-body">
+                <!-- Clinical Summary Box -->
+                <div class="summary-box">
+                    <h4 class="summary-heading">Clinical Summary</h4>
+                    <p id="result-summary-text">The model indicates a higher probability of heart disease risk based on the provided parameters.</p>
+                </div>
+
+                <!-- Guidance & Action Recommendation -->
+                <div id="result-advice-box" class="advice-box">
+                    <div class="advice-header">
+                        <span class="advice-icon">💡</span>
+                        <span>Recommended Next Steps</span>
+                    </div>
+                    <ul id="advice-list" class="advice-list">
+                        <li>Consult a cardiologist or healthcare provider for comprehensive clinical diagnostic evaluation.</li>
+                        <li>Consider follow-up diagnostic procedures such as stress tests, echocardiography, or angiography.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="result-footer">
+                <button type="button" id="btn-retest" class="btn btn-outline">
+                    Perform Another Prediction
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 CardioCare AI. All rights reserved.</p>
+            <p class="disclaimer"><strong>Medical Disclaimer:</strong> This application is developed for educational and decision-support demonstration purposes only. It is not intended to replace professional medical advice, diagnosis, or treatment.</p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
